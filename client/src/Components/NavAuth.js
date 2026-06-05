@@ -15,36 +15,40 @@ const NavAuth = () => {
   const navigate = useNavigate()
 
   return (
-     <Navbar bg="danger" data-bs-theme="dark">
-        <Container>
-          <Navbar.Brand>Authentification</Navbar.Brand>
-          <Nav className="me-auto">
-            <Nav.Link as={Link} to='/'>Home</Nav.Link>
+    <Navbar className="custom-navbar" expand="lg">
+  <Container>
+    <Navbar.Brand as={Link} to="/">
+      <img src="/logo.png" alt="Logo" className="logo" />
+    </Navbar.Brand>
 
-            {
-              token && user ? 
+    <Navbar.Toggle aria-controls="basic-navbar-nav" />
 
-              <>
-                 <Nav.Link as={Link} to='/Profil'>Profil</Nav.Link>
-                 <Nav.Link onClick={()=>{dispatch(logout()); navigate('/')}}>Logout</Nav.Link>
-              </>
+    <Navbar.Collapse id="basic-navbar-nav">
+      <Nav className="ms-auto">
+        <Nav.Link as={Link} to="/">Home</Nav.Link>
+        <Nav.Link as={Link} to="/ServicesList">Services</Nav.Link>
+        <Nav.Link as={Link} to="/Contact">Contact</Nav.Link>
 
-              :
-
-              <>
-                <Nav.Link as={Link} to='/Register'>Register</Nav.Link>
-                <Nav.Link as={Link} to='/Login'>Login</Nav.Link>
-              </>
-            }
-
-
-
-
-
-            
-          </Nav>
-        </Container>
-      </Navbar>
+        {token && user ? (
+          <>
+            <Nav.Link as={Link} to="/Profil">Profil</Nav.Link>
+            <Nav.Link as={Link} to="/AddService">Ajout Service</Nav.Link>
+            <Nav.Link
+              onClick={() => {
+                dispatch(logout());
+                navigate('/');
+              }}
+            >
+              Logout
+            </Nav.Link>
+          </>
+        ) : (
+          <Nav.Link as={Link} to="/Login">Login</Nav.Link>
+        )}
+      </Nav>
+    </Navbar.Collapse>
+  </Container>
+</Navbar>
   )
 }
 

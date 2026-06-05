@@ -8,6 +8,10 @@ import Profil from './Components/Profil';
 import PrivateRoute from './Components/PrivateRoute';
 import DisplayErrors from './Components/DisplayErrors';
 import EditProfil from './Components/EditProfil';
+import ServicesList from './Components/ServicesList';
+import AddService from './Components/AddService';
+import EditService from './Components/EditService';
+import Contact from './Components/Contact';
 function App() {
   return (
     <div>
@@ -19,6 +23,10 @@ function App() {
           <Route path='/Login' element={<Login/>}/>
           <Route path='/Profil' element={<PrivateRoute><Profil/></PrivateRoute>}/>
           <Route path='/EditProfil' element={<EditProfil/>}/>
+          <Route path='/ServicesList' element={<ServicesList/>}/>
+          <Route path='/AddService' element={<AddService/>}/>
+          <Route path='/EditService/:id' element={<EditService/>}/>
+          <Route path='/Contact' element={<Contact/>}/>
       </Routes>
     </div>
   );
